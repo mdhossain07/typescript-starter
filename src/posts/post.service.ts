@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from './prisma.service';
+import { PrismaService } from '../prisma.service';
 import { Post, Prisma } from 'generated/prisma/client';
 
 @Injectable()
@@ -20,5 +20,9 @@ export class PostService {
 
   async deletePost(id: number): Promise<Post> {
     return this.prisma.post.delete({ where: { id } });
+  }
+
+  async updatePost(id: number, data: Prisma.PostUpdateInput): Promise<Post> {
+    return this.prisma.post.update({ where: { id }, data });
   }
 }
