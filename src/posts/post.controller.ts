@@ -27,7 +27,7 @@ export class PostController {
   }
 
   @Get('posts/:id')
-  async getPostById(@Param('id', ParseIntPipe) id: number) {
+  async getPostById(@Param('id', ParseIntPipe, PostExistPipe) id: number) {
     return await this.postService.getPostById(id);
   }
 
