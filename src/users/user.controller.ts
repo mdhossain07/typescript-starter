@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { Get, Post, Body, Param, Delete } from '@nestjs/common';
-import { Prisma } from 'generated/prisma/client';
 import { UserService } from './user.service';
+import { CreateUserDto } from './dto/create-user.dto';
 
 @Controller()
 export class UserController {
@@ -14,7 +14,7 @@ export class UserController {
   }
 
   @Post('users')
-  async createUser(@Body() userData: Prisma.UserCreateInput) {
+  async createUser(@Body() userData: CreateUserDto) {
     return await this.userService.createUser(userData);
   }
 
