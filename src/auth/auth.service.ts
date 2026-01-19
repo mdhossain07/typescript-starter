@@ -5,9 +5,10 @@ import {
 } from '@nestjs/common';
 import { comparePassword } from 'src/utils/bcrypt.utils';
 import { UserService } from '../users/user.service';
-import { GetSecretKeyResult, JwtOptionsFactory, JwtService } from '@nestjs/jwt';
+import { JwtService } from '@nestjs/jwt';
 import { User } from 'generated/prisma/client';
 import { CreateUserDto } from 'src/users/dto/create-user.dto';
+import { SkipAuth } from './decorators/skipAuth.decorator';
 
 @Injectable()
 export class AuthService {
@@ -18,10 +19,7 @@ export class AuthService {
 
   private generateAccessToken(user: User): Promise<string> {
     const payload = { sub: user.id, email: user.email, role: user.role };
-    return this.jwtService.signAsync(payload, {
-      expiresIn: '15m',
-      secret: process.env.JWT_ACCESS_TOKEN_SECRET,
-    });
+    return this.jwtService.signAsync(payload);
   }
 
   private generateRefreshToken(user: User): Promise<string> {
@@ -32,6 +30,7 @@ export class AuthService {
     });
   }
 
+  @SkipAuth()
   async register(userPayload: CreateUserDto) {
     const { email } = userPayload;
     const existingUser = await this.userService.getUserByEmail(email);

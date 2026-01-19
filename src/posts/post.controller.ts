@@ -8,6 +8,7 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseGuards,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
@@ -15,6 +16,8 @@ import { Prisma } from 'generated/prisma/client';
 import { PostService } from './post.service';
 import { PostExistPipe } from './pipe/post-exist.pipe';
 import { CreatePostDto } from './dto/create-post.dto';
+import { SkipAuth } from 'src/auth/decorators/skipAuth.decorator';
+import { AuthGuard } from 'src/auth/guards/auth.guard';
 
 @Controller()
 export class PostController {

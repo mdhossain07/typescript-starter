@@ -15,11 +15,13 @@ import { LoginUserDto } from 'src/users/dto/login-user.dto';
 import { AuthGuard } from './guards/auth.guard';
 import type { Request } from 'express';
 import { CreateUserDto } from 'src/users/dto/create-user.dto';
+import { SkipAuth } from './decorators/skipAuth.decorator';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @SkipAuth()
   @Post('register')
   @UsePipes(new ValidationPipe())
   async register(@Body() registerDto: CreateUserDto) {
@@ -31,6 +33,7 @@ export class AuthController {
     };
   }
 
+  @SkipAuth()
   @HttpCode(HttpStatus.OK)
   @Post('login')
   @UsePipes(new ValidationPipe())
